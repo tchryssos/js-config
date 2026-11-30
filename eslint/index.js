@@ -88,9 +88,15 @@ export function base({
       },
     },
     {
-      // Root-level tool configs (and anything listed) run in Node.
+      // A console call left in is usually a debugging leftover.
+      rules: { 'no-console': 'warn' },
+    },
+    {
+      // Root-level tool configs (and anything listed) run in Node, where
+      // printing to the console is how they talk.
       files: ['*.{js,mjs,cjs,ts,mts,cts}', ...nodeFiles],
       languageOptions: { globals: globals.node },
+      rules: { 'no-console': 'off' },
     },
     {
       plugins: { 'simple-import-sort': simpleImportSort },

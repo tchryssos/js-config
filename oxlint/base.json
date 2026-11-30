@@ -7,5 +7,16 @@
   "env": {
     "builtin": true
   },
-  "ignorePatterns": ["dist/"]
+  "ignorePatterns": ["dist/"],
+  "rules": {
+    "no-console": "warn"
+  },
+  "overrides": [
+    {
+      "files": ["bin/**", "scripts/**", "*.config.*"],
+      "rules": {
+        "no-console": "off"
+      }
+    }
+  ]
 }
